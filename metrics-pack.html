@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metrics Pack — AI Travel Planner</title>
+  <style>
+    :root {
+      --ink: #17233c;
+      --muted: #63708a;
+      --paper: #f6f8fc;
+      --card: #ffffff;
+      --line: #dce4f0;
+      --navy: #14274e;
+      --blue: #3867ff;
+      --cyan: #2db6c4;
+      --yellow: #f8c64d;
+      --green: #1f9d70;
+      --red: #d55b62;
+      --shadow: 0 18px 45px rgba(29, 51, 91, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 14px clamp(20px, 5vw, 72px);
+      color: white;
+      background: rgba(20, 39, 78, .95);
+      backdrop-filter: blur(12px);
+    }
+    .brand { font-weight: 800; letter-spacing: .02em; }
+    .meta { color: #c9d5f1; font-size: .88rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      color: #dce6ff;
+      text-decoration: none;
+      font-size: .78rem;
+      padding: 5px 9px;
+      border: 1px solid rgba(220, 230, 255, .28);
+      border-radius: 99px;
+    }
+    nav a:hover { background: rgba(255,255,255,.13); }
+    main { max-width: 1320px; margin: 0 auto; padding: 28px 22px 80px; }
+    .hero {
+      min-height: 430px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: center;
+      padding: clamp(32px, 7vw, 84px);
+      color: white;
+      overflow: hidden;
+      position: relative;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(45,182,196,.55), transparent 27%),
+        radial-gradient(circle at 15% 120%, rgba(56,103,255,.75), transparent 42%),
+        linear-gradient(125deg, #132348 10%, #1d3c79 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -120px;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(255,255,255,.05), 0 0 0 86px rgba(255,255,255,.04);
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-weight: 800; color: #80e7e5; font-size: .76rem; }
+    h1 { margin: 12px 0 16px; font-size: clamp(2.2rem, 6vw, 5.6rem); line-height: .98; letter-spacing: -.055em; }
+    h2 { margin: 0 0 7px; font-size: clamp(1.6rem, 3vw, 2.35rem); letter-spacing: -.03em; }
+    h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    h4 { margin: 20px 0 6px; color: var(--blue); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+    p { margin: 8px 0; }
+    .hero p { max-width: 650px; color: #d8e2fa; font-size: 1.08rem; }
+    .hero-visual { position: relative; z-index: 1; display: grid; gap: 12px; }
+    .hero-visual .mini { padding: 18px; border: 1px solid rgba(255,255,255,.22); border-radius: 18px; background: rgba(255,255,255,.11); backdrop-filter: blur(8px); }
+    .mini strong { display: block; color: white; font-size: 1.2rem; }
+    .mini span { color: #cbd8f4; font-size: .9rem; }
+    .section { margin-top: 54px; scroll-margin-top: 80px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-kicker { color: var(--blue); font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    .section-note { max-width: 590px; color: var(--muted); font-size: .95rem; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 7px 24px rgba(29,51,91,.05); }
+    .card.soft-blue { background: #edf2ff; border-color: #d8e2ff; }
+    .card.soft-cyan { background: #eaf9fa; border-color: #cceff1; }
+    .card.soft-yellow { background: #fff8e7; border-color: #f6e4ac; }
+    .card.soft-green { background: #eaf8f2; border-color: #c8ebdc; }
+    .card.soft-red { background: #fff0f1; border-color: #f3d2d5; }
+    .number { color: var(--blue); font-size: 2.4rem; font-weight: 850; line-height: 1; }
+    .label { color: var(--muted); font-size: .85rem; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 4px 10px; color: var(--navy); background: #e9efff; font-size: .78rem; font-weight: 750; }
+    .pill.green { background: #dff5eb; color: #136847; }
+    .pill.yellow { background: #fff0c7; color: #765206; }
+    .pill.red { background: #ffe0e3; color: #883840; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: .92rem; }
+    th { text-align: left; background: #eef3fc; color: #334362; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
+    th, td { padding: 14px 15px; vertical-align: top; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { width: 23%; font-weight: 750; color: var(--navy); }
+    code { padding: 2px 6px; border-radius: 5px; color: #20396b; background: #eaf0ff; font-size: .9em; }
+    .formula { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 6px; }
+    .formula span { padding: 14px 16px; border-radius: 13px; background: #eef3fc; border: 1px solid #d7e1f1; font-weight: 750; text-align: center; }
+    .formula .plus { padding: 0; border: 0; background: transparent; color: var(--blue); font-size: 1.5rem; }
+    .checklist { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .checklist li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+    .check { display: inline-grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; color: white; background: var(--green); font-weight: 800; font-size: .8rem; }
+    .arrow { color: var(--blue); font-size: 1.6rem; font-weight: 900; text-align: center; }
+    .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; align-items: stretch; margin-top: 18px; }
+    .loop-step { min-height: 150px; padding: 16px; background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 16px rgba(29,51,91,.05); }
+    .loop-step strong { display: block; margin: 8px 0 5px; }
+    .loop-step small { color: var(--muted); }
+    .loop-arrow { display: grid; place-items: center; color: var(--blue); font-size: 1.6rem; }
+    .cycle { margin-top: 15px; padding: 15px 18px; border-left: 4px solid var(--cyan); border-radius: 0 12px 12px 0; background: #effbfc; }
+    .event-name { white-space: nowrap; }
+    .callout { padding: 18px 20px; border-radius: 16px; border: 1px solid #c9d8ff; background: linear-gradient(100deg, #eef3ff, #f8faff); }
+    .quote { margin: 12px 0 0; padding: 17px 20px; border-left: 4px solid var(--yellow); border-radius: 0 14px 14px 0; background: #fff9e9; font-size: 1.03rem; }
+    footer { margin-top: 60px; padding: 24px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .loop { grid-template-columns: 1fr; }
+      .loop-arrow { transform: rotate(90deg); }
+    }
+    @media (max-width: 680px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+      .section-head { display: block; }
+      th, td { min-width: 180px; }
+      td:first-child { width: auto; }
+    }
+    @media print {
+      .topbar { position: static; }
+      .section { break-inside: avoid; }
+      .hero, .card, table { box-shadow: none; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">METRICS PACK / DAY 23</div>
+      <div class="meta">2A202601440 · Hoang Bao Huy · AI Travel Planner</div>
+    </div>
+    <nav aria-label="Mục lục">
+      <a href="#00">00</a><a href="#01">01</a><a href="#02">02</a><a href="#03">03</a><a href="#04">04</a><a href="#05">05</a><a href="#06">06</a><a href="#07">07</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div class="eyebrow">Product metrics lab · Project-based value</div>
+        <h1 id="title">Lưu một lịch trình đáng tin để chuyến đi thành hình.</h1>
+        <p>Metrics Pack cho AI Travel Planner: đi từ core action đến natural cadence, metric system, retention, product loop và tracking events có thể kiểm chứng.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="mini"><strong>Core action</strong><span>Traveler lưu itinerary khả thi</span></div>
+        <div class="mini"><strong>Natural cadence</strong><span>Theo từng chuyến · project-based</span></div>
+        <div class="mini"><strong>North Star</strong><span>Itinerary khả thi / traveler / 90 ngày</span></div>
+      </div>
+    </section>
+
+    <section id="00" class="section">
+      <div class="section-head"><div><div class="section-kicker">00 — Scope</div><h2>Dự án, persona, core job</h2></div><div class="section-note">Chỉ phân tích một use case chính để mọi metric, loop và event cùng trỏ về một hành vi tạo value.</div></div>
+      <div class="grid grid-3">
+        <div class="card soft-blue"><div class="label">Dự án</div><h3>AI Travel Planner</h3><p>Công cụ giúp khách du lịch tự túc biến yêu cầu chuyến đi thành lịch trình có thể thực hiện.</p></div>
+        <div class="card soft-cyan"><div class="label">Persona</div><h3>Khách du lịch tự túc</h3><p>Tự chọn điểm đến, thời gian, ngân sách và sở thích; không có travel agent điều phối thay.</p></div>
+        <div class="card soft-yellow"><div class="label">Core job</div><h3>Tạo kế hoạch dùng được</h3><p>Biến ý tưởng chuyến đi thành một lịch trình đủ rõ, phù hợp ràng buộc và có thể dùng để chuẩn bị chuyến.</p></div>
+      </div>
+      <div class="callout" style="margin-top:16px"><strong>Phạm vi:</strong> nhập yêu cầu → AI tạo lịch trình → user chỉnh sửa → kiểm tra ràng buộc → lưu lịch trình.</div>
+    </section>
+
+    <section id="01" class="section">
+      <div class="section-head"><div><div class="section-kicker">01 — Core Action</div><h2>Core Action Card</h2></div><div class="section-note">Core action không phải mở app, đăng nhập, hỏi AI hay chỉ nhận output. Nó là hành vi đưa user đến gần core value.</div></div>
+      <table>
+        <thead><tr><th>Thành phần</th><th>Câu trả lời</th></tr></thead>
+        <tbody>
+          <tr><td>Target user</td><td>Khách du lịch tự túc đang chuẩn bị một chuyến đi cụ thể.</td></tr>
+          <tr><td>Core job</td><td>Tạo một kế hoạch chuyến đi phù hợp với thời gian, ngân sách, điểm đến và sở thích.</td></tr>
+          <tr><td>Core action</td><td><strong>Lưu một lịch trình khả thi</strong> sau khi đã xem/chỉnh sửa và xác nhận lịch trình đáp ứng các ràng buộc chính.</td></tr>
+          <tr><td>Object</td><td>Một itinerary gắn với một trip/project cụ thể.</td></tr>
+          <tr><td>Preconditions</td><td>Có điểm đến và khoảng thời gian; user cung cấp hoặc xác nhận các ràng buộc chính như ngân sách, sở thích và nhịp di chuyển.</td></tr>
+          <tr><td>Completion rule</td><td>Chỉ hoàn tất khi itinerary đã được kiểm tra đạt ràng buộc chính và chuyển từ draft sang trạng thái saved do thao tác lưu thực sự của user.</td></tr>
+          <tr><td>Core value</td><td>User có một kế hoạch đủ rõ và phù hợp để chuẩn bị, trao đổi hoặc dùng trong chuyến đi.</td></tr>
+          <tr><td>Evidence of value</td><td>User giữ lại itinerary để dùng cho chuyến hiện tại và có thể mở lại khi cần; việc lập itinerary cho chuyến khác là tín hiệu return mạnh hơn.</td></tr>
+          <tr><td>Candidate event</td><td><code>itinerary_saved</code> — chỉ gửi sau khi validation đạt và save transition thành công.</td></tr>
+        </tbody>
+      </table>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card soft-green"><h3>Self-check — 5 tiêu chí</h3><ul class="checklist">
+          <li><span class="check">✓</span><span><strong>Gần core value.</strong> Itinerary được lưu là tài sản kế hoạch có thể sử dụng.</span></li>
+          <li><span class="check">✓</span><span><strong>Có thể lặp lại.</strong> Lặp khi user có chuyến mới hoặc project du lịch mới.</span></li>
+          <li><span class="check">✓</span><span><strong>Có thể quan sát.</strong> Có transition rõ: validated draft → saved itinerary.</span></li>
+          <li><span class="check">✓</span><span><strong>Có ý nghĩa.</strong> Tăng số itinerary khả thi được lưu phản ánh output được chấp nhận, không chỉ traffic.</span></li>
+          <li><span class="check">✓</span><span><strong>Có thể tác động.</strong> Team có thể cải thiện input, gợi ý, chỉnh sửa và kiểm tra ràng buộc.</span></li>
+        </ul></div>
+        <div class="card"><h3>Gate 1 — Kết luận</h3><p><span class="pill green">5/5 tiêu chí đạt</span></p><p>Core action có actor là traveler, object là itinerary/trip, completion rule quan sát được, và không nhầm với thao tác giao diện hoặc output hệ thống.</p></div>
+      </div>
+    </section>
+
+    <section id="02" class="section">
+      <div class="section-head"><div><div class="section-kicker">02 — Nature & cadence</div><h2>Nhịp tự nhiên đứng trước nurture</h2></div><div class="section-note">Không dùng notification để bịa ra daily habit. Lý do quay lại xuất phát từ chuyến đi hoặc thay đổi trong project du lịch.</div></div>
+      <table>
+        <thead><tr><th>Thành phần</th><th>Phân tích nature</th></tr></thead>
+        <tbody>
+          <tr><td>Actor</td><td>Traveler account, thực hiện hành vi cho một trip/project.</td></tr>
+          <tr><td>Intent</td><td>Muốn biến ý tưởng chuyến đi thành kế hoạch có thể thực hiện.</td></tr>
+          <tr><td>Trigger</td><td>Chủ động bắt đầu khi có chuyến đi; có thể bị kích hoạt lại bởi thay đổi lịch, ngân sách, điểm đến hoặc ưu tiên.</td></tr>
+          <tr><td>Effort</td><td>Cần nhập ràng buộc, đọc output, đánh giá, chỉnh sửa và xác nhận; effort cao hơn một thao tác click đơn lẻ.</td></tr>
+          <tr><td>Value timing</td><td>Value xuất hiện sau khi itinerary được kiểm tra và lưu; không đồng nhất với thời điểm AI vừa sinh bản nháp.</td></tr>
+          <tr><td>State</td><td>Itinerary đã lưu, các constraint, revision và thông tin trip được giữ lại để mở lại hoặc tiếp tục chỉnh.</td></tr>
+          <tr><td>Dependency</td><td>Phụ thuộc ngày đi, điểm đến, ngân sách, lịch hoạt động, thông tin địa điểm và đôi khi là người đồng hành.</td></tr>
+          <tr><td>Repeat condition</td><td>Có chuyến mới, một project du lịch mới, hoặc có thay đổi đủ lớn khiến kế hoạch cũ không còn phù hợp.</td></tr>
+        </tbody>
+      </table>
+      <div class="quote"><strong>Kết luận cadence:</strong> Đối với <strong>khách du lịch tự túc đang lập kế hoạch cho một chuyến đi</strong>, core action <strong>lưu một lịch trình khả thi</strong> thường xuất hiện <strong>một lần hoặc vài lần trong mỗi chu kỳ lập một chuyến</strong> vì nhu cầu chỉ quay lại khi có chuyến mới hoặc thay đổi lớn trong project hiện tại. Do đó, nhịp đo phù hợp là <strong>project-based, quan sát theo cửa sổ 90 ngày</strong> ở cấp <strong>traveler account và trip/project</strong>.</div>
+      <div class="card soft-yellow" style="margin-top:16px"><strong>Nature check:</strong> Frequency cao hơn không mặc định là tốt hơn. Một itinerary được lưu nhanh và đúng ràng buộc có thể tốt hơn nhiều phiên hỏi AI nhưng không có kế hoạch nào được giữ lại.</div>
+    </section>
+
+    <section id="03" class="section">
+      <div class="section-head"><div><div class="section-kicker">03 — Metric System</div><h2>Đo hành vi tạo value</h2></div><div class="section-note">Metric đi từ use case lên: activation chạm first value, engagement phản ánh chất lượng lặp, NSM giữ unit + quality + frequency.</div></div>
+      <div class="grid grid-2">
+        <div class="card soft-blue"><h3>Activation</h3><p><strong>Start event:</strong> <code>trip_request_submitted</code> khi yêu cầu có đủ trường bắt buộc được gửi.</p><p><strong>Activation event:</strong> <code>itinerary_saved</code> khi itinerary đầu tiên đạt validation và được user lưu.</p><p><strong>Time window:</strong> trong vòng <strong>7 ngày</strong> kể từ start event.</p><p class="label">Mốc 7 ngày là giả định vận hành ban đầu, cần hiệu chỉnh bằng dữ liệu thật.</p></div>
+        <div class="card soft-cyan"><h3>Engagement — 2 góc đo</h3><p><strong>Frequency:</strong> số itinerary khả thi được lưu trên mỗi traveler trong chu kỳ 90 ngày.</p><p><strong>Depth:</strong> tỷ lệ itinerary đã lưu có đủ thông tin triển khai cho toàn bộ ngày trong trip và không còn lỗi ràng buộc chính.</p><p class="label">Không dùng thời gian trong app hoặc số lượt hỏi AI làm proxy chính.</p></div>
+      </div>
+      <div class="card soft-yellow" style="margin-top:16px"><h3>North Star Metric</h3><p class="label">Unit of value + quality threshold + frequency</p><div class="formula"><span>Itinerary khả thi được lưu</span><b class="plus">+</b><span>Đạt ràng buộc chính</span><b class="plus">+</b><span>Mỗi traveler / 90 ngày</span></div><p><strong>Định nghĩa:</strong> số itinerary khả thi được traveler tự túc lưu thành công, sau khi đạt kiểm tra ràng buộc chính, trên mỗi traveler trong mỗi chu kỳ 90 ngày.</p></div>
+      <div class="grid grid-3" style="margin-top:16px">
+        <div class="card"><span class="pill">Leading 01</span><h3>Request đủ ràng buộc</h3><p>Request có đủ destination, date và các constraint chính làm tăng khả năng AI tạo output có thể lưu.</p></div>
+        <div class="card"><span class="pill">Leading 02</span><h3>Constraint check pass</h3><p>Itinerary vượt qua kiểm tra trước save là tín hiệu gần core action hơn so với việc chỉ generate.</p></div>
+        <div class="card"><span class="pill">Leading 03</span><h3>Edit completed</h3><p>User hoàn tất chỉnh sửa cho thấy họ đang đầu tư để biến draft thành kế hoạch dùng được.</p></div>
+      </div>
+      <div class="card soft-red" style="margin-top:16px"><h3>Counter-metrics</h3><p>Core action tăng nhưng không được đánh đổi bằng:</p><ul><li><strong>Itinerary bị bỏ qua hoặc chỉnh sửa lại nhiều:</strong> đo tỷ lệ saved itinerary bị mở lại để sửa lớn hoặc không được dùng.</li><li><strong>Chi phí mỗi lượt tạo:</strong> theo dõi cost trên mỗi itinerary generated/saved để tránh tăng metric bằng output tốn kém không bền vững.</li></ul><p class="label">Chưa có benchmark hoặc ngưỡng số liệu thực tế; chỉ thiết lập để phát hiện trade-off.</p></div>
+    </section>
+
+    <section id="04" class="section">
+      <div class="section-head"><div><div class="section-kicker">04 — Retention Definition</div><h2>Retention theo đúng project cadence</h2></div><div class="section-note">Không ghi “D7 retention” trơ trọi. Mỗi dashboard phải biết unit nào, vào cohort lúc nào và return event là gì.</div></div>
+      <table>
+        <thead><tr><th>Thành phần</th><th>Định nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td>Unit</td><td><strong>Traveler account</strong>, không phải session hay page view.</td></tr>
+          <tr><td>Cohort entry</td><td>Lần đầu traveler lưu một itinerary khả thi: <code>itinerary_saved</code> với trip/project đầu tiên.</td></tr>
+          <tr><td>Return event</td><td>Traveler lưu một itinerary khả thi cho <strong>trip/project khác</strong>; không tính chỉ mở lại cùng itinerary.</td></tr>
+          <tr><td>Window</td><td>Cửa sổ project-based vận hành là <strong>90 ngày</strong> sau cohort entry.</td></tr>
+          <tr><td>Threshold</td><td>Ít nhất <strong>1 return event</strong> trong cửa sổ.</td></tr>
+          <tr><td>Segment</td><td>Khách du lịch tự túc; loại tài khoản test/internal/bot và các account không thuộc use case.</td></tr>
+        </tbody>
+      </table>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card soft-green"><h3>Cách đọc</h3><p>Retention trả lời: trong số traveler đã từng lưu một itinerary khả thi, bao nhiêu người quay lại lưu itinerary khả thi cho project khác trong 90 ngày?</p></div>
+        <div class="card soft-blue"><h3>Ba mốc so sánh</h3><p><strong>Natural cycle:</strong> chu kỳ lập chuyến. <strong>Đúng segment:</strong> khách tự túc. <strong>Category benchmark:</strong> chỉ bổ sung khi có nguồn đáng tin; hiện ghi nhận là chưa có benchmark.</p></div>
+      </div>
+    </section>
+
+    <section id="05" class="section">
+      <div class="section-head"><div><div class="section-kicker">05 — Product Loop</div><h2>Loop project-based, không phụ thuộc notification</h2></div><div class="section-note">Reason to return là chuyến đi mới hoặc thay đổi trong chuyến hiện tại; notification chỉ có thể khuếch đại nhu cầu đã tồn tại.</div></div>
+      <div class="loop" aria-label="Product loop hai chu kỳ">
+        <div class="loop-step"><span class="pill">01 · Nature</span><strong>Có chuyến đi</strong><small>User có destination, dates và constraints cho một project mới.</small></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><span class="pill">02 · Action</span><strong>Tạo → chỉnh → lưu</strong><small>AI tạo draft; user chỉnh và lưu itinerary sau khi validation pass.</small></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><span class="pill">03 · State</span><strong>Kế hoạch được giữ lại</strong><small>Saved itinerary, constraints và revision trở thành investment cho project.</small></div>
+      </div>
+      <div class="cycle"><strong>Chu kỳ 1:</strong> có chuyến đi → gửi request → nhận draft → chỉnh sửa → constraint check pass → lưu itinerary khả thi.</div>
+      <div class="cycle"><strong>Chu kỳ 2:</strong> có chuyến mới hoặc thay đổi lớn → mở planner → gửi request mới → tạo/chỉnh/lưu itinerary khả thi cho project khác.</div>
+      <div class="quote"><strong>Metric hypothesis:</strong> Nếu loop này hoạt động, <strong>NSM — số itinerary khả thi được lưu trên mỗi traveler trong 90 ngày</strong> sẽ tăng theo hướng tích cực trong các cohort tiếp theo, vì việc lưu một kế hoạch đáp ứng ràng buộc làm giảm effort cho project hiện tại và tạo lý do quay lại khi có chuyến mới; notification chỉ hỗ trợ nhắc lại nhu cầu đã có.</div>
+    </section>
+
+    <section id="06" class="section">
+      <div class="section-head"><div><div class="section-kicker">06 — Tracking nhanh</div><h2>Event là điều đã xảy ra</h2></div><div class="section-note">Mỗi event đều có metric sử dụng. Không track click không map được về câu hỏi đo lường.</div></div>
+      <table>
+        <thead><tr><th>Tên event</th><th>Ý nghĩa</th><th>Thời điểm ghi nhận</th><th>Metric sử dụng</th></tr></thead>
+        <tbody>
+          <tr><td class="event-name"><code>trip_request_submitted</code></td><td>Traveler đã gửi request có đủ trường bắt buộc cho một trip.</td><td>Sau khi server chấp nhận request hợp lệ; không bắn khi chỉ đang nhập.</td><td>Activation start; leading indicator request đủ ràng buộc.</td></tr>
+          <tr><td class="event-name"><code>itinerary_generated</code></td><td>Hệ thống đã tạo xong một draft itinerary có nội dung.</td><td>Sau khi generation hoàn tất thành công và draft được lưu với revision id.</td><td>Leading indicator; cost per generation.</td></tr>
+          <tr><td class="event-name"><code>itinerary_edit_completed</code></td><td>Traveler đã hoàn tất một lần chỉnh sửa có thay đổi được ghi nhận.</td><td>Sau khi save edit thành công, không phải lúc bắt đầu mở form.</td><td>Leading indicator; depth.</td></tr>
+          <tr><td class="event-name"><code>itinerary_constraint_checked</code></td><td>Hệ thống đã chạy xong validation cho một revision.</td><td>Sau khi kết quả kiểm tra hoàn tất; property ghi rõ pass/fail.</td><td>Leading indicator; quality threshold; counter-metric.</td></tr>
+          <tr><td class="event-name"><code>itinerary_saved</code></td><td>Traveler đã chuyển một itinerary đạt ràng buộc từ draft sang saved.</td><td>Sau khi transaction save thành công và state transition được xác nhận.</td><td>Activation event; NSM; engagement frequency; retention cohort/return.</td></tr>
+          <tr><td class="event-name"><code>itinerary_reopened</code></td><td>Traveler đã tải thành công một itinerary đã lưu để xem hoặc tiếp tục dùng.</td><td>Sau khi content load thành công, không phải khi click link.</td><td>Engagement depth; counter-metric về itinerary bị bỏ qua/chỉnh sửa lại.</td></tr>
+        </tbody>
+      </table>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card soft-green"><h3>Acceptance criteria 01 — hoàn tất thật</h3><p>Với mỗi cặp <code>user_id</code> và <code>itinerary_id</code>, hệ thống chỉ ghi <code>itinerary_saved</code> sau khi revision đã pass constraint check và transaction chuyển state sang <code>saved</code> thành công. Click nút khi validation fail không tạo event.</p></div>
+        <div class="card soft-yellow"><h3>Acceptance criteria 02 — chống duplicate</h3><p>Reload, retry request hoặc autosave không tạo thêm event cho cùng một lần chuyển state. Với cùng <code>user_id</code>, <code>itinerary_id</code> và <code>revision_id</code>, ingestion phải idempotent.</p></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Event → metric coverage</h3><p><code>trip_request_submitted</code> → activation start/leading; <code>itinerary_generated</code> → leading/cost; <code>itinerary_edit_completed</code> → leading/depth; <code>itinerary_constraint_checked</code> → quality/counter; <code>itinerary_saved</code> → activation/NSM/retention; <code>itinerary_reopened</code> → depth/counter.</p></div>
+    </section>
+
+    <section id="07" class="section">
+      <div class="section-head"><div><div class="section-kicker">07 — Revision</div><h2>Tự soi lỗi và quyết định giữ lại</h2></div><div class="section-note">Revision ghi lại các quyết định lớn sau khi đối chiếu năm gate.</div></div>
+      <table>
+        <thead><tr><th>Điểm kiểm tra</th><th>Kết quả</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td>Core action</td><td><span class="pill green">Giữ nguyên</span></td><td>“Lưu itinerary khả thi” có actor, object và completion rule; gần value hơn open app, login, hỏi AI hoặc xem output.</td></tr>
+          <tr><td>Cadence</td><td><span class="pill green">Giữ nguyên</span></td><td>Project-based khớp bản chất nhu cầu theo từng chuyến; không ép daily/weekly habit.</td></tr>
+          <tr><td>Retention</td><td><span class="pill green">Đủ 6 thành phần</span></td><td>Return event yêu cầu itinerary của trip khác, tránh tính mở lại cùng một kế hoạch là retention.</td></tr>
+          <tr><td>Loop & tracking</td><td><span class="pill green">Đạt gate</span></td><td>Loop có 2 chu kỳ và hypothesis trỏ về NSM; 6 event đều map về metric và có acceptance criteria.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:16px"><strong>Gate summary:</strong> Core action 5/5 tiêu chí · cadence có lý do theo nature · retention đủ 6 thành phần · loop có metric hypothesis · tracking có 6 event và 2 acceptance criteria. Chưa sử dụng benchmark retention hoặc số liệu giả.</div>
+    </section>
+
+    <footer>
+      <strong>AI Travel Planner · Metrics Pack Day 23</strong><br>
+      Học viên: Hoang Bao Huy · MHV: 2A202601440 · Cập nhật: 25/08/2026
+    </footer>
+  </main>
+</body>
+</html>
+
